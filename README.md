@@ -49,7 +49,8 @@ Ao final da simulação, um menu de consultas é aberto com opções como equipe
 ## OBSERVAÇÕES
 
 - Cada execução gera resultados diferentes por causa da aleatoriedade
-- Para simular novamente do zero, apague o arquivo `copa2026.db` — ele é recriado automaticamente no próximo `py copa.py`
+- Para simular novamente do zero, apague o arquivo `copa2026.db`, ele é recriado automaticamente no próximo `py copa.py`
+- As fases da competição são inseridas tanto no schema.sql quanto pelo Python durante a execução. Isso foi intencional, quem quiser rodar apenas o SQL puro já terá os dados de fases disponíveis, e quem rodar o programa Python também funcionará normalmente. Os dois usam INSERT OR IGNORE, então não há risco de duplicata independente da ordem. Se preferir, pode remover os INSERTs do schema.sql e deixar só no Python, ou remover a chamada inserir_fases() no copa.py e deixar só no SQL, os dois caminhos funcionam.
 
 ---
 
